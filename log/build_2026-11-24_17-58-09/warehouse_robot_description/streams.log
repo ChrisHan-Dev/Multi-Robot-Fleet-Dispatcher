@@ -1,0 +1,30 @@
+[0.017s] Invoking command in '/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_description': CMAKE_PREFIX_PATH=/home/chrishan/Documents/Ros2/S1/ros2_ws/install/my_py_pkg:/home/chrishan/Documents/Ros2/S1/install/my_py_pkg:/opt/ros/humble /usr/bin/cmake --build /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_description -- -j12 -l12
+[0.076s] Invoked command in '/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_description' returned '0': CMAKE_PREFIX_PATH=/home/chrishan/Documents/Ros2/S1/ros2_ws/install/my_py_pkg:/home/chrishan/Documents/Ros2/S1/install/my_py_pkg:/opt/ros/humble /usr/bin/cmake --build /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_description -- -j12 -l12
+[0.088s] Invoking command in '/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_description': CMAKE_PREFIX_PATH=/home/chrishan/Documents/Ros2/S1/ros2_ws/install/my_py_pkg:/home/chrishan/Documents/Ros2/S1/install/my_py_pkg:/opt/ros/humble /usr/bin/cmake --install /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_description
+[0.097s] -- Install configuration: ""
+[0.097s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf
+[0.097s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/sensors
+[0.097s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/sensors/camera_macro.xacro
+[0.097s] -- Installing: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/gz_plugins.xacro
+[0.097s] -- Installing: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/base.xacro
+[0.097s] -- Installing: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/warehouse_robot.urdf.xacro
+[0.097s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/lift.xacro
+[0.097s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/launch
+[0.097s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/launch/view_robot.launch.py
+[0.097s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/rviz
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/ament_index/resource_index/package_run_dependencies/warehouse_robot_description
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/ament_index/resource_index/parent_prefix_path/warehouse_robot_description
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/environment/ament_prefix_path.sh
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/environment/ament_prefix_path.dsv
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/environment/path.sh
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/environment/path.dsv
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/local_setup.bash
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/local_setup.sh
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/local_setup.zsh
+[0.098s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/local_setup.dsv
+[0.099s] -- Installing: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/package.dsv
+[0.099s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/ament_index/resource_index/packages/warehouse_robot_description
+[0.099s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/cmake/warehouse_robot_descriptionConfig.cmake
+[0.099s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/cmake/warehouse_robot_descriptionConfig-version.cmake
+[0.099s] -- Up-to-date: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/package.xml
+[0.104s] Invoked command in '/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_description' returned '0': CMAKE_PREFIX_PATH=/home/chrishan/Documents/Ros2/S1/ros2_ws/install/my_py_pkg:/home/chrishan/Documents/Ros2/S1/install/my_py_pkg:/opt/ros/humble /usr/bin/cmake --install /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_description

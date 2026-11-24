@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="warehouse_robot">
+
+  <!-- Arguments -->
+  <xacro:arg name="robot_name" default="warehouse_robot"/>
+  <xacro:arg name="prefix" default=""/>
+
+  <!-- Modular Includes (Relative paths for local resolution & package-agnostic parsing) -->
+  <xacro:include filename="base.xacro"/>
+  <!-- Temporarily disabled for baseline driving verification:
+  <xacro:include filename="lift.xacro"/>
+  -->
+  <xacro:include filename="sensors/camera_macro.xacro"/>
+  <!-- Gazebo simulation plugins -->
+  <xacro:include filename="gz_plugins.xacro"/>
+
+  <!-- ============================================================
+       NAVIGATION CAMERAS CONFIGURATION (Chassis mounted)
+       ============================================================ -->
+
+  <!-- 1. Front Navigation Camera: Mounted at front bumper (+X, facing forward) -->
+  <xacro:sensor_camera
+    prefix="camera_front"
+    parent="base_link"
+    update_rate="15.0"
+    width="640"
+    height="360"
+    fov="1.7">
+    <origin xyz="0.61 0.0 0.06" rpy="0 0 0"/>
+  </xacro:sensor_camera>
+
+  <!-- 2. Rear Navigation Camera: Mounted at rear bumper (-X, facing backward) -->
+  <xacro:sensor_camera
+    prefix="camera_rear"
+    parent="base_link"
+    update_rate="15.0"
+    width="640"
+    height="360"
+    fov="1.7">
+    <origin xyz="-0.61 0.0 0.06" rpy="0 0 ${pi}"/>
+  </xacro:sensor_camera>
+
+  <!-- Payload cameras on tine assembly temporarily disabled:
+  3. Payload Camera 1 (Front View)
+  4. Payload Camera 2 (Rear View)
+  -->
+
+</robot>

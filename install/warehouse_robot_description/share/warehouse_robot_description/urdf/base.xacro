@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Base footprint: on the ground surface below base_link -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+
+  <!-- Base Link: Chassis (1.2m length along X, 0.8m width along Y, 0.1m height, 80 kg) -->
+  <link name="base_link">
+    <inertial>
+      <mass value="80.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="4.333" ixy="0" ixz="0" iyy="9.667" iyz="0" izz="13.867"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="1.2 0.8 0.1"/>
+      </geometry>
+      <material name="chassis_color">
+        <color rgba="0.2 0.2 0.2 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="1.2 0.8 0.1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Visual Front Marker (Heading indicator at front bumper +X) -->
+  <link name="front_marker_link">
+    <visual>
+      <geometry>
+        <box size="0.02 0.15 0.06"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="1.0 0.4 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="front_marker_joint" type="fixed">
+    <origin xyz="0.61 0.0 0.0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="front_marker_link"/>
+  </joint>
+
+  <!-- Wheel Macro -->
+  <xacro:macro name="wheel" params="prefix parent x y z">
+    <link name="${prefix}_wheel_link">
+      <inertial>
+        <mass value="2.0"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="0.00542" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.00542"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="0.1" length="0.05"/>
+        </geometry>
+        <material name="wheel_dark">
+          <color rgba="0.1 0.1 0.1 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="0.1" length="0.05"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+      <parent link="${parent}"/>
+      <child link="${prefix}_wheel_link"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.01" friction="0.0"/>
+    </joint>
+
+    <gazebo reference="${prefix}_wheel_link">
+      <mu1>1.0</mu1>
+      <mu2>0.5</mu2>
+      <fdir1>1 0 0</fdir1>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- 4 Drive Wheels (Wheelbase: 0.9m along X, Track: 0.9m along Y, mounted on chassis sides) -->
+  <xacro:wheel prefix="front_left"  parent="base_link" x="0.45"  y="0.45"  z="-0.05"/>
+  <xacro:wheel prefix="front_right" parent="base_link" x="0.45"  y="-0.45" z="-0.05"/>
+  <xacro:wheel prefix="rear_left"   parent="base_link" x="-0.45" y="0.45"  z="-0.05"/>
+  <xacro:wheel prefix="rear_right"  parent="base_link" x="-0.45" y="-0.45" z="-0.05"/>
+
+</robot>
+

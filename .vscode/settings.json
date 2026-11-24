@@ -1,0 +1,12 @@
+{
+    "ROS2.distro": "humble",
+    "python.autoComplete.extraPaths": [
+        "/home/chrishan/Documents/Ros2/S1/ros2_ws/build/my_py_pkg",
+        "/home/chrishan/Documents/Ros2/S1/ros2_ws/install/my_py_pkg/lib/python3.10/site-packages",
+        "/home/chrishan/Documents/Ros2/S1/build/my_py_pkg",
+        "/home/chrishan/Documents/Ros2/S1/install/my_py_pkg/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "cmake.sourceDirectory": "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/src/warehouse_robot_description"
+}

@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ============================================================
+       Lift Stage & Mast Structure
+       ============================================================ -->
+
+  <!-- Four Vertical Lift Masts on Base (Visual Guide Towers) -->
+  <xacro:macro name="lift_mast" params="prefix x y">
+    <link name="${prefix}_mast_link">
+      <visual>
+        <origin xyz="0 0 0.45" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.04 0.04 0.90"/>
+        </geometry>
+        <material name="mast_gray">
+          <color rgba="0.3 0.3 0.32 1.0"/>
+        </material>
+      </visual>
+    </link>
+    <joint name="${prefix}_mast_joint" type="fixed">
+      <origin xyz="${x} ${y} 0.05" rpy="0 0 0"/>
+      <parent link="base_link"/>
+      <child link="${prefix}_mast_link"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:lift_mast prefix="fl" x="0.38" y="0.58"/>
+  <xacro:lift_mast prefix="fr" x="0.38" y="-0.58"/>
+  <xacro:lift_mast prefix="rl" x="-0.38" y="0.58"/>
+  <xacro:lift_mast prefix="rr" x="-0.38" y="-0.58"/>
+
+  <!-- Tine Lift Platform (Prismatic travel along +Z: 0.0 to 0.6m) -->
+  <link name="tine_lift_link">
+    <inertial>
+      <mass value="5.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.961" ixy="0" ixz="0" iyy="0.428" iyz="0" izz="1.387"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.8 1.2 0.04"/>
+      </geometry>
+      <material name="lift_plate_mat">
+        <color rgba="0.35 0.35 0.35 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.8 1.2 0.04"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lift_joint" type="prismatic">
+    <origin xyz="0 0 0.07" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="tine_lift_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0.0" upper="0.6" effort="1000.0" velocity="0.25"/>
+    <dynamics damping="0.5" friction="0.0"/>
+  </joint>
+
+  <!-- ============================================================
+       Tine Assembly (Forward Telescopic Extender on +X)
+       ============================================================ -->
+  <link name="tine_assembly_link">
+    <inertial>
+      <mass value="5.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.5190" ixy="0" ixz="0" iyy="0.0122" iyz="0" izz="0.5140"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 1.15 0.1"/>
+      </geometry>
+      <material name="assembly_mat">
+        <color rgba="0.28 0.28 0.30 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 1.15 0.1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="tine_extend_joint" type="prismatic">
+    <origin xyz="-0.32 0 0.32" rpy="0 0 0"/>
+    <parent link="tine_lift_link"/>
+    <child link="tine_assembly_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.67" effort="500.0" velocity="0.5"/>
+    <dynamics damping="5.0" friction="0.0"/>
+  </joint>
+
+  <!-- ============================================================
+       Tines (Pick & Place Forks)
+       ============================================================ -->
+  <!-- Center Tine (Fixed) -->
+  <link name="tine_center_link">
+    <inertial>
+      <mass value="1.5"/>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.00025" ixy="0" ixz="0" iyy="0.08005" iyz="0" izz="0.08020"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.80 0.04 0.02"/>
+      </geometry>
+      <material name="tine_center_gray">
+        <color rgba="0.55 0.55 0.57 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.80 0.04 0.02"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="tine_center_joint" type="fixed">
+    <origin xyz="0.025 0.0 0.1" rpy="0 0 0"/>
+    <parent link="tine_assembly_link"/>
+    <child link="tine_center_link"/>
+  </joint>
+
+  <!-- Left Tine (Prismatic spread on +Y) -->
+  <link name="tine_left_link">
+    <inertial>
+      <mass value="1.5"/>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.00025" ixy="0" ixz="0" iyy="0.08005" iyz="0" izz="0.08020"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.80 0.04 0.02"/>
+      </geometry>
+      <material name="tine_purple">
+        <color rgba="0.45 0.05 0.60 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.80 0.04 0.02"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="tine_left_joint" type="prismatic">
+    <origin xyz="0.025 0.14 0.1" rpy="0 0 0"/>
+    <parent link="tine_assembly_link"/>
+    <child link="tine_left_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.14" effort="500.0" velocity="0.2"/>
+    <dynamics damping="5.0" friction="0.0"/>
+  </joint>
+
+  <!-- Right Tine (Prismatic spread on -Y) -->
+  <link name="tine_right_link">
+    <inertial>
+      <mass value="1.5"/>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.00025" ixy="0" ixz="0" iyy="0.08005" iyz="0" izz="0.08020"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.80 0.04 0.02"/>
+      </geometry>
+      <material name="tine_purple"/>
+    </visual>
+    <collision>
+      <origin xyz="0.4 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.80 0.04 0.02"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="tine_right_joint" type="prismatic">
+    <origin xyz="0.025 -0.14 0.1" rpy="0 0 0"/>
+    <parent link="tine_assembly_link"/>
+    <child link="tine_right_link"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="0.14" effort="500.0" velocity="0.2"/>
+    <dynamics damping="5.0" friction="0.0"/>
+  </joint>
+
+</robot>
+
