@@ -1,8 +1,8 @@
-# Install script for directory: /home/chrishan/Documents/Multi-Robot Fleet Dispatcher/src/warehouse_robot_gazebo
+# Install script for directory: /home/chrishan/Documents/multi-robot-fleet-dispatcher/src/warehouse_robot_gazebo
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/install/warehouse_robot_gazebo")
+  set(CMAKE_INSTALL_PREFIX "/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -43,69 +43,7 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo" TYPE DIRECTORY FILES
-    "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/src/warehouse_robot_gazebo/launch"
-    "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/src/warehouse_robot_gazebo/worlds"
-    )
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/package_run_dependencies" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/warehouse_robot_gazebo")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/parent_prefix_path" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/warehouse_robot_gazebo")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo/environment" TYPE FILE FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo/environment" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_environment_hooks/ament_prefix_path.dsv")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo/environment" TYPE FILE FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo/environment" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_environment_hooks/path.dsv")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_environment_hooks/local_setup.bash")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_environment_hooks/local_setup.sh")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_environment_hooks/local_setup.zsh")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_environment_hooks/local_setup.dsv")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_environment_hooks/package.dsv")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/packages" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_index/share/ament_index/resource_index/packages/warehouse_robot_gazebo")
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo/cmake" TYPE FILE FILES
-    "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_core/warehouse_robot_gazeboConfig.cmake"
-    "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/ament_cmake_core/warehouse_robot_gazeboConfig-version.cmake"
-    )
-endif()
-
-if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/warehouse_robot_gazebo" TYPE FILE FILES "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/src/warehouse_robot_gazebo/package.xml")
+  include("/home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo/ament_cmake_symlink_install/ament_cmake_symlink_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -116,5 +54,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

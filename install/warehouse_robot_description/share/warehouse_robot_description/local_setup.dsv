@@ -1,2 +1,1 @@
-source;share/warehouse_robot_description/environment/ament_prefix_path.sh
-source;share/warehouse_robot_description/environment/path.sh
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_description/ament_cmake_environment_hooks/local_setup.dsv

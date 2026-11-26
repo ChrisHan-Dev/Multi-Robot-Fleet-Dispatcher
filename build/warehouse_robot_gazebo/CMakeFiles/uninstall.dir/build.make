@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/src/warehouse_robot_gazebo"
+CMAKE_SOURCE_DIR = /home/chrishan/Documents/multi-robot-fleet-dispatcher/src/warehouse_robot_gazebo
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo"
+CMAKE_BINARY_DIR = /home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo
 
 # Utility rule file for uninstall.
 
@@ -78,6 +78,6 @@ CMakeFiles/uninstall.dir/clean:
 .PHONY : CMakeFiles/uninstall.dir/clean
 
 CMakeFiles/uninstall.dir/depend:
-	cd "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/src/warehouse_robot_gazebo" "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/src/warehouse_robot_gazebo" "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo" "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo" "/home/chrishan/Documents/Multi-Robot Fleet Dispatcher/build/warehouse_robot_gazebo/CMakeFiles/uninstall.dir/DependInfo.cmake" --color=$(COLOR)
+	cd /home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/chrishan/Documents/multi-robot-fleet-dispatcher/src/warehouse_robot_gazebo /home/chrishan/Documents/multi-robot-fleet-dispatcher/src/warehouse_robot_gazebo /home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo /home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo /home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo/CMakeFiles/uninstall.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/uninstall.dir/depend
 

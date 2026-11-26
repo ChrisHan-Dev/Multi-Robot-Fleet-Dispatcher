@@ -22,13 +22,13 @@
       <wheel_radius>0.1</wheel_radius>
       <max_linear_acceleration>1.5</max_linear_acceleration>
 
-      <!-- Gazebo Transport communication topics -->
-      <topic>robot_1/cmd_vel</topic>
-      <odom_topic>robot_1/odom</odom_topic>
+      <!-- Gazebo Transport communication topics parameterized by robot_name -->
+      <topic>$(arg robot_name)/cmd_vel</topic>
+      <odom_topic>$(arg robot_name)/odom</odom_topic>
 
-      <!-- Standard TF2 Frame IDs -->
-      <frame_id>odom</frame_id>
-      <child_frame_id>base_footprint</child_frame_id>
+      <!-- Standard TF2 Frame IDs parameterized by robot_name -->
+      <frame_id>$(arg robot_name)/odom</frame_id>
+      <child_frame_id>$(arg robot_name)/base_footprint</child_frame_id>
 
       <!-- Broadcast odom -> base_footprint transform to internal Gazebo /tf -->
       <tf_topic>/tf</tf_topic>
@@ -43,8 +43,8 @@
       <wheel_separation>0.9</wheel_separation>
       <wheel_radius>0.1</wheel_radius>
 
-      <odom_frame>odom</odom_frame>
-      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_frame>$(arg robot_name)/odom</odom_frame>
+      <robot_base_frame>$(arg robot_name)/base_footprint</robot_base_frame>
       <odom_publish_frequency>50</odom_publish_frequency>
     </plugin>
     <!-- ============================================================
@@ -52,7 +52,7 @@
          ============================================================ -->
     <plugin filename="gz-sim-joint-state-publisher-system"
             name="gz::sim::systems::JointStatePublisher">
-      <topic>joint_states</topic>
+      <topic>$(arg robot_name)/joint_states</topic>
       <joint_name>front_left_wheel_joint</joint_name>
       <joint_name>front_right_wheel_joint</joint_name>
       <joint_name>rear_left_wheel_joint</joint_name>
