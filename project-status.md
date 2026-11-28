@@ -59,8 +59,9 @@ We have completed:
   - Fix applied: Wrapped `robot_description` with `ParameterValue(robot_description, value_type=str)` in `spawn_robot.launch.py` to prevent ROS 2 Humble YAML parser exception on raw XML URDF.
   - Fully tested: 2 robots spawned in Gazebo Fortress at $(0, 0)$ and $(2.5, 2.0)$, verified independent topic isolation (`/robot_1/cmd_vel`, `/robot_2/cmd_vel`, `/robot_1/odom`, `/robot_2/odom`), and verified independent teleop / programmatic velocity driving.
 
-- **[IN PROGRESS] Step 3:** Warehouse Environment & Layout:
-  - Create standard warehouse layout with shelves, perimeter walls, and obstacle zones in SDF.
+- **[IN PROGRESS - FINAL TEST] Step 3: Warehouse Environment & Layout:**
+  - Created `worlds/warehouse.sdf` ($20\text{ m} \times 16\text{ m}$ perimeter walls, 4 symmetric storage racks, and central `island_workstation`).
+  - Updated `multi_robot.launch.py` to load `warehouse.sdf` and spawn `robot_1` at $(-2.5, 0.0, 0.15)$ and `robot_2` at $(2.5, 2.0, 0.15)$.
 - **[UPCOMING] Step 4:** Lidar & SLAM / Nav2 multi-robot dispatching.
 
 ---

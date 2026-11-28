@@ -7,7 +7,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 def generate_launch_description():
     pkg_gazebo = get_package_share_directory('warehouse_robot_gazebo')
 
-    world_path = os.path.join(pkg_gazebo, 'worlds', 'empty_warehouse.sdf')
+    world_path = os.path.join(pkg_gazebo, 'worlds', 'warehouse.sdf')
     spawn_launch_path = os.path.join(pkg_gazebo, 'launch', 'spawn_robot.launch.py')
 
     # 1. Start Gazebo Sim Engine
@@ -18,12 +18,12 @@ def generate_launch_description():
         launch_arguments={'gz_args': f'-r "{world_path}"'}.items()
     )
 
-    # 2. Spawn Robot 1 at origin (0.0, 0.0)
+    # 2. Spawn Robot 1 at (-2.5, 0.0) clear of central island_workstation
     spawn_robot_1 = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(spawn_launch_path),
         launch_arguments={
             'robot_name': 'robot_1',
-            'x_pose': '0.0',
+            'x_pose': '-2.5',
             'y_pose': '0.0',
             'z_pose': '0.15'
         }.items()

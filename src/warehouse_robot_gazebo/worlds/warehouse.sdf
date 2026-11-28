@@ -1,0 +1,210 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="warehouse_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Required systems for Gazebo Fortress -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Sunlight -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Ground Plane -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== PERIMETER WALLS (20m x 16m) ==================== -->
+    <!-- Wall North (Y = +8.0m) -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 8.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>20.2 0.2 2.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>20.2 0.2 2.5</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Wall South (Y = -8.0m) -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -8.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>20.2 0.2 2.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>20.2 0.2 2.5</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Wall West (X = -10.0m) -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-10.0 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.2 16.0 2.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 16.0 2.5</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Wall East (X = +10.0m) -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>10 0 1.25 0 0 0</pose>  
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.2 16.0 2.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 16.0 2.5</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== STORAGE RACKS (5.0m x 1.2m x 2.0m) ==================== -->
+    <!-- Rack North-West -->
+    <model name="rack_north_west">
+      <static>true</static>
+      <pose>-4.5 4.5 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5.0 1.2 2.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>5.0 1.2 2.0</size></box></geometry>
+          <material><ambient>0.2 0.4 0.7 1</ambient><diffuse>0.25 0.45 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rack North-East -->
+    <model name="rack_north_east">
+      <static>true</static>
+      <pose>4.5 4.5 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5.0 1.2 2.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>5.0 1.2 2.0</size></box></geometry>
+          <material><ambient>0.2 0.4 0.7 1</ambient><diffuse>0.25 0.45 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rack South-West -->
+    <model name="rack_south_west">
+      <static>true</static>
+      <pose>-4.5 -4.5 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5.0 1.2 2.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>5.0 1.2 2.0</size></box></geometry>
+          <material><ambient>0.2 0.4 0.7 1</ambient><diffuse>0.25 0.45 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rack South-East -->
+    <model name="rack_south_east">
+      <static>true</static>
+      <pose>4.5 -4.5 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5.0 1.2 2.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>5.0 1.2 2.0</size></box></geometry>
+          <material><ambient>0.2 0.4 0.7 1</ambient><diffuse>0.25 0.45 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== ISLAND WORKSTATION (CẤU HÌNH MỚI) ==================== -->
+    <model name="island_workstation">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>  <!-- Gốc mô hình đặt tại mặt sàn Z=0 -->
+      <link name="link">
+        
+        <!-- 1. Mặt bàn (Tabletop) - Màu xanh lá -->
+        <collision name="tabletop_collision">
+          <pose>0 0 0.9 0 0 0</pose>  <!-- Cao độ so với gốc (0,0,0) -->
+          <geometry><box><size>2.0 1.2 0.05</size></box></geometry>
+        </collision>
+        <visual name="tabletop_visual">
+          <pose>0 0 0.9 0 0 0</pose>
+          <geometry><box><size>2.0 1.2 0.05</size></box></geometry>
+          <material><ambient>0 1 0 1</ambient><diffuse>0 1 0 1</diffuse></material>
+        </visual>
+
+        <!-- 2. Chân bàn (Legs) - Màu xám đậm (x4 chân) -->
+        <!-- Chân 1: Tây-Bắc -->
+        <collision name="leg_nw_collision">
+          <pose>-0.8 0.45 0.45 0 0 0</pose>  <!-- X dịch sang trái, Y dịch lên trên -->
+          <geometry><box><size>0.1 0.1 0.9</size></box></geometry>
+        </collision>
+        <visual name="leg_nw_visual">
+          <pose>-0.8 0.45 0.45 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 0.9</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+        </visual>
+
+        <!-- Chân 2: Đông-Bắc -->
+        <collision name="leg_ne_collision">
+          <pose>0.8 0.45 0.45 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 0.9</size></box></geometry>
+        </collision>
+        <visual name="leg_ne_visual">
+          <pose>0.8 0.45 0.45 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 0.9</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+        </visual>
+
+        <!-- Chân 3: Tây-Nam -->
+        <collision name="leg_sw_collision">
+          <pose>-0.8 -0.45 0.45 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 0.9</size></box></geometry>
+        </collision>
+        <visual name="leg_sw_visual">
+          <pose>-0.8 -0.45 0.45 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 0.9</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+        </visual>
+
+        <!-- Chân 4: Đông-Nam -->
+        <collision name="leg_se_collision">
+          <pose>0.8 -0.45 0.45 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 0.9</size></box></geometry>
+        </collision>
+        <visual name="leg_se_visual">
+          <pose>0.8 -0.45 0.45 0 0 0</pose>
+          <geometry><box><size>0.1 0.1 0.9</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
