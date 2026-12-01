@@ -11,6 +11,7 @@
   <xacro:include filename="lift.xacro"/>
   -->
   <xacro:include filename="sensors/camera_macro.xacro"/>
+  <xacro:include filename="sensors/lidar_macro.xacro"/>
   <!-- Gazebo simulation plugins -->
   <xacro:include filename="gz_plugins.xacro"/>
 
@@ -39,6 +40,17 @@
     fov="1.7">
     <origin xyz="-0.61 0.0 0.06" rpy="0 0 ${pi}"/>
   </xacro:sensor_camera>
+
+  <!-- 3. 360-deg 2D Lidar: Mounted at top center of chassis (above cameras to avoid self-occlusion) -->
+  <xacro:sensor_lidar
+    prefix="lidar"
+    parent="base_link"
+    update_rate="10.0"
+    samples="360"
+    min_range="0.20"
+    max_range="15.0">
+    <origin xyz="0.0 0.0 0.09" rpy="0 0 0"/>
+  </xacro:sensor_lidar>
 
   <!-- Payload cameras on tine assembly temporarily disabled:
   3. Payload Camera 1 (Front View)

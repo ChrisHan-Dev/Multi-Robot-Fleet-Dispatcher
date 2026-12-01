@@ -1,8 +1,14 @@
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/launch/empty_world.launch.py
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/launch/multi_robot.launch.py
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/launch/multi_robot_nav2.launch.py
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/launch/slam_mapping.launch.py
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/launch/spawn_robot.launch.py
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/worlds/empty_warehouse.sdf
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/worlds/warehouse.sdf
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/config/mapper_params_online_async.yaml
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/config/nav2_params.yaml
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/maps/warehouse_map.pgm
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/maps/warehouse_map.yaml
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/ament_index/resource_index/package_run_dependencies/warehouse_robot_gazebo
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/ament_index/resource_index/parent_prefix_path/warehouse_robot_gazebo
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_gazebo/share/warehouse_robot_gazebo/environment/ament_prefix_path.sh

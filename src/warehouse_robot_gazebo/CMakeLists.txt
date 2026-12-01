@@ -12,7 +12,7 @@ find_package(ros_gz_sim REQUIRED)
 find_package(ros_gz_bridge REQUIRED)
 
 install(
-  DIRECTORY launch worlds
+  DIRECTORY launch worlds config maps
   DESTINATION share/${PROJECT_NAME}
 )
 

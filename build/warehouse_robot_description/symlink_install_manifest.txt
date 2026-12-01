@@ -2,8 +2,10 @@
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/gz_plugins.xacro
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/lift.xacro
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/sensors/camera_macro.xacro
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/sensors/lidar_macro.xacro
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/urdf/warehouse_robot.urdf.xacro
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/launch/view_robot.launch.py
+/home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/rviz/fleet_monitor.rviz
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/ament_index/resource_index/package_run_dependencies/warehouse_robot_description
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/ament_index/resource_index/parent_prefix_path/warehouse_robot_description
 /home/chrishan/Documents/multi-robot-fleet-dispatcher/install/warehouse_robot_description/share/warehouse_robot_description/environment/ament_prefix_path.sh

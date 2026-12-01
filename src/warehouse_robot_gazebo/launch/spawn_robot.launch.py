@@ -62,10 +62,10 @@ def generate_launch_description():
             # camera_rear: Gazebo -> ROS 2
             [robot_name, '/camera_rear/image_raw@sensor_msgs/msg/Image[gz.msgs.Image'],
             [robot_name, '/camera_rear/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo'],
+            # 2D Lidar scan: Gazebo -> ROS 2
+            [robot_name, '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan'],
             # joint_states
-            ['/', robot_name, '/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model'],
-            # TF
-            '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V'
+            ['/', robot_name, '/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model']
         ],
         output='screen'
     )

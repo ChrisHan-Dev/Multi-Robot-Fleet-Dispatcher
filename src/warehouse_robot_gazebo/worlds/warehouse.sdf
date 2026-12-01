@@ -160,6 +160,17 @@
           <material><ambient>0 1 0 1</ambient><diffuse>0 1 0 1</diffuse></material>
         </visual>
 
+        <!-- 1b. Kệ dưới / Thanh chắn an toàn AGV (cao độ Z=0.24m để Lidar 2D quét trọn chu vi bàn) -->
+        <collision name="lower_shelf_collision">
+          <pose>0 0 0.24 0 0 0</pose>
+          <geometry><box><size>1.7 1.0 0.12</size></box></geometry>
+        </collision>
+        <visual name="lower_shelf_visual">
+          <pose>0 0 0.24 0 0 0</pose>
+          <geometry><box><size>1.7 1.0 0.12</size></box></geometry>
+          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material>
+        </visual>
+
         <!-- 2. Chân bàn (Legs) - Màu xám đậm (x4 chân) -->
         <!-- Chân 1: Tây-Bắc -->
         <collision name="leg_nw_collision">

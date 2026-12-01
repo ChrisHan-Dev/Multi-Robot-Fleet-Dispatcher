@@ -315,8 +315,8 @@ message(STATUS "Execute custom install script")
 
 # begin of custom install code
 
-# install(DIRECTORY "launch" "worlds" "DESTINATION" "share/warehouse_robot_gazebo")
-ament_cmake_symlink_install_directory("/home/chrishan/Documents/multi-robot-fleet-dispatcher/src/warehouse_robot_gazebo" DIRECTORY "launch" "worlds" "DESTINATION" "share/warehouse_robot_gazebo")
+# install(DIRECTORY "launch" "worlds" "config" "maps" "DESTINATION" "share/warehouse_robot_gazebo")
+ament_cmake_symlink_install_directory("/home/chrishan/Documents/multi-robot-fleet-dispatcher/src/warehouse_robot_gazebo" DIRECTORY "launch" "worlds" "config" "maps" "DESTINATION" "share/warehouse_robot_gazebo")
 
 # install(FILES "/home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/warehouse_robot_gazebo" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 ament_cmake_symlink_install_files("/home/chrishan/Documents/multi-robot-fleet-dispatcher/src/warehouse_robot_gazebo" FILES "/home/chrishan/Documents/multi-robot-fleet-dispatcher/build/warehouse_robot_gazebo/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/warehouse_robot_gazebo" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")

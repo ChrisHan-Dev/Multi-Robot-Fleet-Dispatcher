@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ============================================================
+       Reusable 2D 360-deg Lidar Macro (Gazebo Fortress gpu_lidar)
+       - Physical cylinder link & collision
+       - Gazebo Fortress native gpu_lidar sensor definition
+       ============================================================ -->
+  <xacro:macro name="sensor_lidar" params="prefix parent *origin update_rate:=10.0 samples:=360 min_range:=0.20 max_range:=15.0">
+
+    <!-- Lidar Physical Body Link -->
+    <link name="${prefix}_link">
+      <inertial>
+        <mass value="0.15"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1e-4" ixy="0" ixz="0" iyy="1e-4" iyz="0" izz="1e-4"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.05" length="0.05"/>
+        </geometry>
+        <material name="${prefix}_mat">
+          <color rgba="0.1 0.1 0.1 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.05" length="0.05"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Mount Joint -->
+    <joint name="${prefix}_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="${prefix}_link"/>
+    </joint>
+
+    <!-- Gazebo Fortress GPU Lidar Sensor Hook -->
+    <gazebo reference="${prefix}_link">
+      <sensor name="${prefix}" type="gpu_lidar">
+        <always_on>true</always_on>
+        <update_rate>${update_rate}</update_rate>
+        <visualize>true</visualize>
+        <topic>$(arg robot_name)/scan</topic>
+        <ignition_frame_id>$(arg robot_name)/${prefix}_link</ignition_frame_id>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>${samples}</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>${min_range}</min>
+            <max>${max_range}</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </ray>
+      </sensor>
+    </gazebo>
+
+  </xacro:macro>
+</robot>
